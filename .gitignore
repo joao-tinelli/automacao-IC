@@ -1,0 +1,5 @@
+.env
+venv/
+credentials.json
+token.json
+etapas.txt__pycache__/

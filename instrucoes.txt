@@ -1,0 +1,19 @@
+#1. Criar um ambiente virtual
+python3 -m venv venv
+
+#2. Ativar o ambiente virtual
+source venv/bin/activate
+
+#3. Instalar as dependências
+    pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib \
+                google-genai
+
+#4. Definir variáveis de ambiente
+export GEMINI_API_KEY=""
+export EMAIL_PROFESSOR=""
+
+#5. Rodar o servidor da API
+uvicorn api:app --reload
+
+#6. Testar a API
+# Abra o navegador em: http://localhost:8000/docs

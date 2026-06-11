@@ -1,0 +1,17 @@
+Fase 1 - Fundamentação e Baseline (meses 1-3)
+- Parcialmente concluída
+- O que falta? coleta de métricas baseline com dados de turmas reais
+
+Fase 2 - Evolução Arquitetural (meses 4-7)
+1) Substituir o modelo atual por uma API RESTful Assíncrona: Em vez de o script ficar rodando num loop infinito (while True) fazendo polling (perguntando ao Drive de tempos em tempos se há arquivos novos), a ideia é criar um endpoint POST (ex: usando FastAPI ou Flask) que recebe as requisições ativamente sob demanda.
+2) Adicionar uma Fila de Mensagens: Implementar ferramentas como RabbitMQ, Redis/Celery ou AWS SQS para garantir tolerância a falhas. Se a API do Gemini cair ou demorar, as requisições de correção não serão perdidas, ficando na fila para reprocessamento.
+3) Migrar para Banco de Dados Relacional: Substituir o uso do Google Sheets por um banco de dados de verdade (como PostgreSQL ou MySQL) para armazenar os alunos, notas, logs e turmas com maior integridade e escalabilidade.
+4) Fazer o Deploy em Nuvem: Tirar o sistema da execução local e hospedá-lo na nuvem (AWS, GCP, Heroku, etc.) para que ele fique sempre disponível.
+
+Fase 3 — Benchmark de VLMs (Meses 7–9)
+- Comparar diferentes modelos de IA
+- Criar um dataset de casos extremos
+- Medir acurácia, latência, custo e taxa de erro de parse
+
+Fase 4 — Validação e Publicação (Meses 10–12)
+- Testes de carga, avaliação qualitativa com o corpo docente, redação do artigo
